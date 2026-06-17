@@ -1,27 +1,130 @@
-"use client"
-import Image from 'next/image'
-import { useState } from 'react'
+"use client";
 
-export default function Header() {
-  const [open, setOpen] = useState(false)
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { NAV_LINKS } from "@/lib/content";
+import { useModal } from "@/components/ModalContext";
+import { Logo } from "@/components/Logo";
+
+export function Header() {
+  const { openModal } = useModal();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Lock body scroll while the mobile menu is open.
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="fixed top-4 left-0 right-0 z-40 px-6">
-      <div className="max-w-6xl mx-auto glass rounded-xl backdrop-blur-xs border border-white/6 flex items-center justify-between p-3">
-        <div className="flex items-center gap-4">
-          <Image src="/logo.svg" alt="logo" width={160} height={40} />
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div className="section-shell pt-3 sm:pt-4">
+        <div
+          className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6 ${
+            scrolled || menuOpen
+              ? "glass shadow-glass"
+              : "border border-transparent bg-transparent"
+          }`}
+        >
+          <a href="#home" aria-label="Creative Game Dev — home">
+            <Logo />
+          </a>
+
+          {/* Desktop nav */}
+          <nav className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="rounded-full px-4 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-white"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={openModal}
+              className="btn-primary hidden sm:inline-flex"
+            >
+              Contact Us
+            </button>
+
+            {/* Mobile menu toggle */}
+            <button
+              type="button"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+              className="btn-ghost h-11 w-11 p-0 lg:hidden"
+            >
+              <span className="relative block h-3.5 w-5">
+                <span
+                  className={`absolute left-0 top-0 h-0.5 w-5 bg-current transition-transform duration-300 ${
+                    menuOpen ? "translate-y-[7px] rotate-45" : ""
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 top-[6px] h-0.5 w-5 bg-current transition-opacity duration-200 ${
+                    menuOpen ? "opacity-0" : "opacity-100"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 top-[13px] h-0.5 w-5 bg-current transition-transform duration-300 ${
+                    menuOpen ? "-translate-y-[6px] -rotate-45" : ""
+                  }`}
+                />
+              </span>
+            </button>
+          </div>
         </div>
-        <nav className="hidden md:flex items-center gap-6 text-sm text-slate-200">
-          <a href="#services" className="hover:underline">Services</a>
-          <a href="#stack" className="hover:underline">Technology</a>
-          <a href="#projects" className="hover:underline">Projects</a>
-          <a href="#about" className="hover:underline">About</a>
-        </nav>
-        <div className="ml-4">
-          <button onClick={() => setOpen(true)} className="px-4 py-2 rounded-lg bg-gradient-to-r from-accent-1 to-accent-2 text-black font-semibold">
-            Contact Us
-          </button>
-        </div>
+
+        {/* Mobile dropdown menu */}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="glass mt-2 flex flex-col gap-1 rounded-2xl p-3 shadow-glass lg:hidden"
+            >
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openModal();
+                }}
+                className="btn-primary mt-1 w-full"
+              >
+                Contact Us
+              </button>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </div>
     </header>
-  )
+  );
 }

@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset smooth-scroll anchors so the fixed header never overlaps content. */
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-base-900 text-slate-300 antialiased;
+    background-image:
+      radial-gradient(60rem 60rem at 12% -10%, rgba(139, 109, 240, 0.16), transparent 60%),
+      radial-gradient(55rem 55rem at 100% 8%, rgba(64, 171, 245, 0.12), transparent 55%),
+      radial-gradient(48rem 48rem at 50% 120%, rgba(255, 179, 32, 0.1), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(255, 179, 32, 0.28);
+    color: #fff;
+  }
+
+  /* Refined custom scrollbar for the premium feel. */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #15171d;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #363c4b;
+    border-radius: 9999px;
+    border: 2px solid #15171d;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4a5163;
+  }
+}
+
+@layer components {
+  /* Flawless glassmorphism surface used across header, cards and modal. */
+  .glass {
+    @apply border border-white/10 bg-white/[0.045] backdrop-blur-xl;
+  }
+
+  .glass-strong {
+    @apply border border-white/10 bg-base-850/70 backdrop-blur-2xl;
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-slate-400 backdrop-blur-md;
+  }
+
+  .heading {
+    @apply font-display font-semibold tracking-tight text-white;
+  }
+
+  /* Gradient text used for creative-accent headlines. */
+  .text-creative {
+    @apply bg-gradient-to-r from-brand via-violet to-azure bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-deep px-6 py-3 text-sm font-semibold text-base-950 shadow-[0_10px_30px_-8px_rgba(255,179,32,0.55)] transition-transform duration-200 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur-md transition-colors duration-200 hover:border-white/25 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30;
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
