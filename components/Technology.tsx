@@ -1,6 +1,6 @@
-import { TECH_STACK } from "@/lib/content";
+import { ENGINES, TECH_STACK } from "@/lib/content";
 import { SectionHeading } from "@/components/SectionHeading";
-import { StaggerGroup, StaggerItem } from "@/components/Reveal";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/Reveal";
 
 export function Technology() {
   return (
@@ -27,6 +27,37 @@ export function Technology() {
             </StaggerItem>
           ))}
         </StaggerGroup>
+
+        {/* Engine showcase — real editor screenshots from the source site. */}
+        <Reveal className="mt-6">
+          <div className="grid gap-5 md:grid-cols-2">
+            {ENGINES.map((engine) => (
+              <article
+                key={engine.name}
+                className="group relative overflow-hidden rounded-2xl glass"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <img
+                    src={engine.image}
+                    alt={`${engine.name} editor`}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base-950 via-base-950/30 to-transparent" />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-6">
+                  <h3 className="font-display text-xl font-semibold text-white">
+                    {engine.name}
+                  </h3>
+                  <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-300">
+                    {engine.blurb}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

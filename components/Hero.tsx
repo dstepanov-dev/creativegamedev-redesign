@@ -93,43 +93,31 @@ export function Hero() {
   );
 }
 
-/** Abstract, animated glass prism — minimalist vector bounding boxes + glow. */
+/** Real hero imagery (from creativegamedev.com) framed in glass + ambient glow. */
 function HeroVisual() {
   return (
     <div className="relative h-full w-full">
-      <div className="absolute inset-6 animate-float rounded-[2rem] glass shadow-glow" />
-      <div className="absolute inset-0 rounded-[2.4rem] border border-white/10 [mask-image:linear-gradient(135deg,#000,transparent_70%)]" />
-
-      {/* Central prism mark */}
-      <div className="absolute inset-0 grid place-items-center">
-        <svg viewBox="0 0 200 200" className="h-2/3 w-2/3 animate-float [animation-delay:1s]">
-          <defs>
-            <linearGradient id="heroGrad" x1="0" y1="0" x2="200" y2="200">
-              <stop stopColor="#ffce6b" />
-              <stop offset="0.5" stopColor="#ffb320" />
-              <stop offset="1" stopColor="#8b6df0" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M70 56 L150 100 L70 144 Z"
-            fill="url(#heroGrad)"
-            opacity="0.92"
-          />
-          <path
-            d="M70 56 L150 100 L70 144 Z"
-            fill="none"
-            stroke="#fff"
-            strokeOpacity="0.25"
-            strokeWidth="1.5"
-          />
-        </svg>
+      {/* Framed real image */}
+      <div className="absolute inset-2 animate-float overflow-hidden rounded-[2rem] glass shadow-glow">
+        <img
+          src="/img/3.jpg"
+          alt="Next-gen game controllers lit in neon"
+          loading="eager"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+        {/* Tint to seat the image on the mid-tone palette */}
+        <div className="absolute inset-0 bg-gradient-to-t from-base-950/70 via-base-950/10 to-violet/15 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-grid-lines [background-size:40px_40px] opacity-15" />
       </div>
+      {/* Minimalist vector bounding box accent */}
+      <div className="pointer-events-none absolute inset-0 rounded-[2.4rem] border border-white/10 [mask-image:linear-gradient(135deg,#000,transparent_70%)]" />
 
       {/* Floating accent chips */}
-      <div className="absolute left-2 top-10 animate-float rounded-xl glass px-3 py-2 text-xs text-slate-200 [animation-delay:0.5s]">
+      <div className="absolute left-2 top-10 animate-float rounded-xl glass px-3 py-2 text-xs text-slate-100 [animation-delay:0.5s]">
         Unity · Unreal
       </div>
-      <div className="absolute bottom-12 right-0 animate-float rounded-xl glass px-3 py-2 text-xs text-slate-200 [animation-delay:2.5s]">
+      <div className="absolute bottom-12 right-0 animate-float rounded-xl glass px-3 py-2 text-xs text-slate-100 [animation-delay:2.5s]">
         2D · 3D · VFX
       </div>
       <div className="absolute -bottom-2 left-12 h-2 w-2 rounded-full bg-azure shadow-[0_0_20px_4px_rgba(64,171,245,0.7)]" />

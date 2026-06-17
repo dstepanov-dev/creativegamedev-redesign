@@ -124,15 +124,69 @@ export type Project = {
   genre: string;
   platform: string;
   accent: "brand" | "violet" | "azure" | "emerald" | "rose";
+  /** Real cover art sourced from creativegamedev.com (served from /public). */
+  image: string;
 };
 
 export const PROJECTS: readonly Project[] = [
-  { title: "Nebula Drift", genre: "Sci-Fi Racer", platform: "PC · Console", accent: "azure" },
-  { title: "Ember Vanguard", genre: "Action RPG", platform: "PC · Mobile", accent: "brand" },
-  { title: "Hollow Tactics", genre: "Strategy", platform: "PC", accent: "emerald" },
-  { title: "Pulse Arena", genre: "Multiplayer Shooter", platform: "Console", accent: "rose" },
-  { title: "Lumen Tales", genre: "Narrative Adventure", platform: "Mobile", accent: "violet" },
-  { title: "Apex Circuit", genre: "Tournament Sports", platform: "PC · Console", accent: "brand" },
+  {
+    title: "Legion Tactics",
+    genre: "Strategy",
+    platform: "PC · Mobile",
+    accent: "emerald",
+    image: "/img/features/1.webp",
+  },
+  {
+    title: "Arena Vanguard",
+    genre: "Action RPG",
+    platform: "PC · Console",
+    accent: "brand",
+    image: "/img/features/3.webp",
+  },
+  {
+    title: "Realm Siege",
+    genre: "Real-Time Strategy",
+    platform: "Mobile",
+    accent: "violet",
+    image: "/img/features/4.webp",
+  },
+  {
+    title: "Frontline Clash",
+    genre: "Battle Strategy",
+    platform: "Mobile",
+    accent: "rose",
+    image: "/img/features/2.webp",
+  },
+  {
+    title: "Pocket Quest",
+    genre: "Mobile Arcade",
+    platform: "iOS · Android",
+    accent: "azure",
+    image: "/img/recent-game/1.jpg",
+  },
+  {
+    title: "Console Legends",
+    genre: "Cross-Platform",
+    platform: "PS · Xbox · Switch",
+    accent: "brand",
+    image: "/img/recent-game/3.png",
+  },
+] as const;
+
+export type Engine = { name: string; blurb: string; image: string };
+
+/** Engine showcase using the real editor screenshots from the source site. */
+export const ENGINES: readonly Engine[] = [
+  {
+    name: "Unity",
+    blurb: "Rapid, cross-platform 2D & 3D development for mobile, PC and console.",
+    image: "/img/tournament/1.jpg",
+  },
+  {
+    name: "Unreal Engine",
+    blurb: "AAA-grade rendering and cinematic worlds for high-fidelity titles.",
+    image: "/img/tournament/2.jpg",
+  },
 ] as const;
 
 export const STATS: readonly { value: string; label: string }[] = [

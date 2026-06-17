@@ -34,17 +34,20 @@ export function Projects() {
           {PROJECTS.map((p) => (
             <StaggerItem key={p.title}>
               <article className="group relative h-full overflow-hidden rounded-2xl glass transition-transform duration-300 hover:-translate-y-1.5">
-                {/* Cover — gradient + grid + vector bounding box (no external asset) */}
+                {/* Cover — real game art sourced from creativegamedev.com */}
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <div className={`absolute inset-0 bg-gradient-to-br ${GRADIENT[p.accent]} to-transparent`} />
-                  <div className="absolute inset-0 bg-grid-lines [background-size:32px_32px] opacity-40" />
-                  <div className="absolute inset-0 grid place-items-center">
-                    <svg viewBox="0 0 120 120" className="h-20 w-20 opacity-80 transition-transform duration-500 group-hover:scale-110">
-                      <rect x="14" y="14" width="92" height="92" rx="14" fill="none" stroke="white" strokeOpacity="0.18" strokeWidth="1.5" />
-                      <path d="M48 42 L82 60 L48 78 Z" fill="white" fillOpacity="0.85" />
-                    </svg>
-                  </div>
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-base-950/50 px-2.5 py-1 text-[0.7rem] font-medium text-slate-200 backdrop-blur-md">
+                  <img
+                    src={p.image}
+                    alt={`${p.title} — ${p.genre}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  {/* Accent wash + grid keep covers cohesive with the design system. */}
+                  <div className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${GRADIENT[p.accent]} to-transparent opacity-60 mix-blend-multiply`} />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base-950/80 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-grid-lines [background-size:32px_32px] opacity-20" />
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-base-950/55 px-2.5 py-1 text-[0.7rem] font-medium text-slate-100 backdrop-blur-md">
                     <span className={`h-1.5 w-1.5 rounded-full ${DOT[p.accent]}`} />
                     {p.genre}
                   </span>

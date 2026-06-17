@@ -10,8 +10,17 @@ const SOCIAL = [
 
 export function Footer() {
   return (
-    <footer className="relative scroll-mt-24 pt-20">
+    <footer className="relative scroll-mt-24 overflow-hidden pt-20">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+      {/* Decorative real character art from the source site. */}
+      <img
+        src="/img/footer-top-bg.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        className="pointer-events-none absolute -right-6 bottom-6 hidden w-56 select-none opacity-25 [mask-image:linear-gradient(to_top,transparent,#000_55%)] lg:block xl:w-64"
+      />
 
       <div className="section-shell pb-10">
         {/* Contact band */}
