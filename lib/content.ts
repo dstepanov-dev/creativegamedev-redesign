@@ -196,6 +196,23 @@ export const STATS: readonly { value: string; label: string }[] = [
   { value: "100%", label: "Full-cycle delivery" },
 ] as const;
 
+export type SocialId = "x" | "discord" | "linkedin" | "youtube";
+export type SocialLink = { id: SocialId; label: string; href: string };
+
+/**
+ * Studio social profiles shown in the footer.
+ *
+ * Only entries with a non-empty `href` are rendered — dead `#` links are worse
+ * than no icon at all. Paste the studio's real profile URL next to a network to
+ * switch its icon on.
+ */
+export const SOCIAL_LINKS: readonly SocialLink[] = [
+  { id: "x", label: "X (Twitter)", href: "" },
+  { id: "discord", label: "Discord", href: "" },
+  { id: "linkedin", label: "LinkedIn", href: "" },
+  { id: "youtube", label: "YouTube", href: "" },
+] as const;
+
 export const CONTACT = {
   email: "hello@creativegamedev.com",
   phone: "+53 345 7953 32453",

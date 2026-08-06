@@ -13,6 +13,16 @@
     scroll-padding-top: 6rem;
   }
 
+  /* Decorative glows and the reveal animations' entry transforms may reach a
+     few pixels past the viewport. Clip that horizontally so the page can never
+     be dragged sideways (which also throws centred content off-centre).
+     `clip` rather than `hidden`: it prevents scrolling without turning the
+     element into a scroll container. */
+  html {
+    overflow-x: hidden; /* fallback for engines without `clip` */
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-base-900 text-slate-300 antialiased;
     background-image:
@@ -73,6 +83,15 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-brand-deep px-6 py-3 text-sm font-semibold text-base-950 shadow-[0_10px_30px_-8px_rgba(255,179,32,0.55)] transition-transform duration-200 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95;
+  }
+
+  /* Mobile nav dropdown: never taller than the space under the header, and
+     scrollable inside when it is (phones in landscape have very little room). */
+  .menu-panel {
+    max-height: calc(100vh - 6rem);
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .btn-ghost {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { NAV_LINKS } from "@/lib/content";
 import { useModal } from "@/components/ModalContext";
@@ -10,6 +11,7 @@ export function Header() {
   const { openModal } = useModal();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -18,16 +20,40 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the mobile menu is open.
+  // Dismiss the mobile menu on outside tap/click or Escape. Background scroll
+  // stays available on purpose — the menu is a dropdown, not a full-screen
+  // overlay, so locking the page would strand users mid-scroll.
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
 
+  // Close the mobile menu once the viewport reaches the desktop nav breakpoint.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      if (mq.matches) setMenuOpen(false);
+    };
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
       <div className="section-shell pt-3 sm:pt-4">
         <div
           className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-all duration-300 sm:px-6 ${
@@ -36,9 +62,10 @@ export function Header() {
               : "border border-transparent bg-transparent"
           }`}
         >
-          <a href="#home" aria-label="Creative Game Dev — home">
+          {/* Clean navigation home — no `#home` fragment left in the URL. */}
+          <Link href="/" aria-label="Creative Game Dev — home">
             <Logo />
-          </a>
+          </Link>
 
           {/* Desktop nav */}
           <nav className="hidden items-center gap-1 lg:flex">
@@ -91,7 +118,8 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile dropdown menu */}
+        {/* Mobile dropdown menu — scrolls internally so every item stays
+            reachable on short viewports (e.g. phones in landscape). */}
         <AnimatePresence>
           {menuOpen && (
             <motion.nav
@@ -99,14 +127,14 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="glass mt-2 flex flex-col gap-1 rounded-2xl p-3 shadow-glass lg:hidden"
+              className="glass menu-panel mt-2 flex flex-col gap-1 rounded-2xl p-3 shadow-glass lg:hidden"
             >
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
+                  className="shrink-0 rounded-xl px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -117,7 +145,7 @@ export function Header() {
                   setMenuOpen(false);
                   openModal();
                 }}
-                className="btn-primary mt-1 w-full"
+                className="btn-primary mt-1 w-full shrink-0"
               >
                 Contact Us
               </button>

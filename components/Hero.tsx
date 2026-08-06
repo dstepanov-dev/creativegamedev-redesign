@@ -78,12 +78,16 @@ export function Hero() {
             </motion.dl>
           </motion.div>
 
-          {/* Visual */}
+          {/* Visual. In the stacked md–lg layout (tablets in landscape) it sits
+              under the copy and spans the full container width, rather than
+              being capped at max-w-md and leaving dead space beside the stats
+              bar. It only becomes a square, width-capped panel once the grid
+              splits into two columns at lg. */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto hidden aspect-square w-full max-w-md md:block"
+            className="relative hidden aspect-[16/10] w-full md:block lg:mx-auto lg:aspect-square lg:max-w-md"
           >
             <HeroVisual />
           </motion.div>

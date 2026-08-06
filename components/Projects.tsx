@@ -53,18 +53,13 @@ export function Projects() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 p-5">
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-white">
-                      {p.title}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-slate-400">{p.platform}</p>
-                  </div>
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors group-hover:border-white/25 group-hover:text-white">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                      <path d="M7 17 L17 7 M9 7h8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
+                {/* No affordance icon here: the cards are not links, and a
+                    circular arrow button reads as clickable. */}
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-semibold text-white">
+                    {p.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-slate-400">{p.platform}</p>
                 </div>
               </article>
             </StaggerItem>
