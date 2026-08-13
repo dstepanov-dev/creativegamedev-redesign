@@ -8,7 +8,13 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="relative">
+    // `overflow-x-clip` contains the decorative glows and the sideways entry
+    // transforms of <Reveal direction="left|right">: while a section is still
+    // below the fold its content sits ~28px off to the side, which otherwise
+    // widens the document and lets the page be dragged horizontally. `clip`
+    // (not `hidden`) keeps this from becoming a scroll container, so sticky
+    // positioning and anchor scrolling are unaffected.
+    <main className="relative overflow-x-clip">
       <Hero />
       <Services />
       <Solutions />

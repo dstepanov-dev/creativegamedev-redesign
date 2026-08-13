@@ -8,6 +8,11 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        // Phones held in landscape: plenty of width, almost no height. Layouts
+        // that stack comfortably in portrait have to go side-by-side here.
+        short: { raw: "(max-height: 560px) and (orientation: landscape)" },
+      },
       colors: {
         // Sophisticated mid-tone base — neither pitch black nor pure white.
         base: {

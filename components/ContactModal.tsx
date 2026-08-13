@@ -45,130 +45,143 @@ export function ContactModal() {
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[100] grid place-items-center p-4 sm:p-6"
+          // The overlay itself scrolls: when the dialog is taller than the
+          // viewport (phones in landscape) it can be reached rather than being
+          // cropped off the top and bottom by the centring.
+          className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          {/* Backdrop */}
+          {/* Backdrop — fixed so it keeps covering the page while the overlay scrolls. */}
           <div
-            className="absolute inset-0 bg-base-950/70 backdrop-blur-md"
+            className="fixed inset-0 bg-base-950/70 backdrop-blur-md"
             onClick={closeModal}
             aria-hidden="true"
           />
 
-          {/* Dialog */}
-          <motion.div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="contact-modal-title"
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-lg overflow-hidden rounded-3xl glass-strong p-7 shadow-glass sm:p-8"
-          >
-            {/* Ambient accent glow inside the modal */}
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/20 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-12 -left-10 h-44 w-44 rounded-full bg-violet/20 blur-3xl" />
-
-            <button
-              type="button"
-              onClick={closeModal}
-              aria-label="Close contact form"
-              className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+          {/* `min-h-full` + flex centres the dialog when it fits and falls back
+              to top-aligned scrolling when it doesn't. */}
+          <div className="relative flex min-h-full items-center justify-center p-4 sm:p-6">
+            {/* Dialog */}
+            <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="contact-modal-title"
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full max-w-lg overflow-hidden rounded-3xl glass-strong p-7 shadow-glass sm:p-8 short:max-w-3xl short:p-6"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </button>
+              {/* Ambient accent glow inside the modal */}
+              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand/20 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-12 -left-10 h-44 w-44 rounded-full bg-violet/20 blur-3xl" />
 
-            <AnimatePresence mode="wait">
-              {status === "sent" ? (
-                <SuccessView key="success" onClose={closeModal} />
-              ) : (
-                <motion.div
-                  key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22 }}
-                  className="relative"
-                >
-                  <h3
-                    id="contact-modal-title"
-                    className="heading text-2xl"
+              <button
+                type="button"
+                onClick={closeModal}
+                aria-label="Close contact form"
+                className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+              </button>
+
+              <AnimatePresence mode="wait">
+                {status === "sent" ? (
+                  <SuccessView key="success" onClose={closeModal} />
+                ) : (
+                  <motion.div
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.22 }}
+                    className="relative"
                   >
-                    Let's build your game
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-400">
-                    Tell us about your project and we'll get back within one
-                    business day.
-                  </p>
-
-                  <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                    <Field label="Name" htmlFor="name">
-                      <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        placeholder="Ada Lovelace"
-                        className={inputClass}
-                      />
-                    </Field>
-
-                    <Field label="Email" htmlFor="email">
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        required
-                        autoComplete="email"
-                        placeholder="you@studio.com"
-                        className={inputClass}
-                      />
-                    </Field>
-
-                    <Field label="About your project" htmlFor="message">
-                      <textarea
-                        id="message"
-                        name="message"
-                        required
-                        rows={4}
-                        placeholder="Genre, platforms, scope, timeline…"
-                        className={`${inputClass} resize-none`}
-                      />
-                    </Field>
-
-                    <button
-                      type="submit"
-                      disabled={status === "sending"}
-                      className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70"
+                    <h3
+                      id="contact-modal-title"
+                      className="heading pr-12 text-2xl short:text-xl"
                     >
-                      {status === "sending" ? (
-                        <>
-                          <Spinner /> Sending…
-                        </>
-                      ) : (
-                        "Send message"
-                      )}
-                    </button>
-                  </form>
+                      Let's build your game
+                    </h3>
+                    {/* Hidden in landscape, where every line of height counts. */}
+                    <p className="mt-2 text-sm text-slate-400 short:hidden">
+                      Tell us about your project and we'll get back within one
+                      business day.
+                    </p>
 
-                  <p className="mt-5 text-center text-xs text-slate-500">
-                    Or email us at{" "}
-                    <a href={`mailto:${CONTACT.email}`} className="text-brand hover:underline">
-                      {CONTACT.email}
-                    </a>
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
+                    {/* One column in portrait; two side-by-side in landscape so the
+                        whole form fits the short viewport. */}
+                    <form
+                      onSubmit={handleSubmit}
+                      className="mt-6 grid gap-4 short:mt-4 short:grid-cols-2 short:gap-x-5 short:gap-y-3"
+                    >
+                      <Field label="Name" htmlFor="name">
+                        <input
+                          id="name"
+                          name="name"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          placeholder="Ada Lovelace"
+                          className={inputClass}
+                        />
+                      </Field>
+
+                      <Field label="Email" htmlFor="email">
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          placeholder="you@studio.com"
+                          className={inputClass}
+                        />
+                      </Field>
+
+                      <Field label="About your project" htmlFor="message" className="short:col-span-2">
+                        <textarea
+                          id="message"
+                          name="message"
+                          required
+                          rows={4}
+                          placeholder="Genre, platforms, scope, timeline…"
+                          className={`${inputClass} resize-none short:h-[4.5rem]`}
+                        />
+                      </Field>
+
+                      <button
+                        type="submit"
+                        disabled={status === "sending"}
+                        className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-70 short:col-span-2"
+                      >
+                        {status === "sending" ? (
+                          <>
+                            <Spinner /> Sending…
+                          </>
+                        ) : (
+                          "Send message"
+                        )}
+                      </button>
+                    </form>
+
+                    <p className="mt-5 text-center text-xs text-slate-500 short:mt-3">
+                      Or email us at{" "}
+                      <a href={`mailto:${CONTACT.email}`} className="text-brand hover:underline">
+                        {CONTACT.email}
+                      </a>
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -182,13 +195,15 @@ function Field({
   label,
   htmlFor,
   children,
+  className = "",
 }: {
   label: string;
   htmlFor: string;
   children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <label htmlFor={htmlFor} className="block">
+    <label htmlFor={htmlFor} className={`block ${className}`}>
       <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-400">
         {label}
       </span>

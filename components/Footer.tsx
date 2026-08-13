@@ -80,7 +80,9 @@ export function Footer() {
               <h4 className="font-display text-sm font-semibold uppercase tracking-wider text-white">
                 Get in touch
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              {/* `break-words`: the email is one long unbreakable token and
+                  would otherwise spill out of its narrow column on phones. */}
+              <ul className="mt-4 space-y-2.5 break-words text-sm text-slate-400">
                 <li>
                   <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-white">
                     {CONTACT.email}

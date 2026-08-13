@@ -70,7 +70,8 @@ export function About() {
                 </motion.div>
               ))}
             </div>
-            {/* Kept inside the page gutter so it can't widen the document. */}
+            {/* Bleeds past the panel on purpose; <main> clips it horizontally
+                so it can never widen the document. */}
             <div className="pointer-events-none absolute -inset-4 -z-10 rounded-[2.5rem] bg-violet/10 blur-3xl sm:-inset-6" />
           </Reveal>
         </div>
